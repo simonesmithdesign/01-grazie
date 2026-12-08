@@ -6,11 +6,12 @@
   /* ---------- Menu ticker ----------
      One word moves up into the highlight slot at a time, like the motion reference.
      It never stops; clicking a word jumps it into the slot. */
+  // One entry per line, exactly as the lines break on the Figma board
   const ITEMS = [
     'COFFEE', 'BREAKFAST', 'FOCACCIA', 'SANDWICHES', 'LOADED SANDOS',
-    'MORTADELLA', 'STRACCIATELLA', 'PESTO FOCACCIA', 'CIABATTA', 'PIZZA',
-    'ROTISSERIE CHICKEN', 'SCHNITZEL', 'MILK', 'EGGS', 'EXTRA VIRGIN OLIVE OIL',
-    'WINE', 'JUICES', 'SMOOTHIES', 'FLOWERS'
+    'MORTADELLA', 'STRACCIATELLA', 'PESTO', 'FOCACCIA', 'CIABATTA, PIZZA',
+    'ROTISSERIE', 'CHICKEN', 'SCHNITZEL, MILK', 'EGGS, EXTRA', 'VIRGIN OLIVE OIL',
+    'WINE, JUICES', 'SMOOTHIES', 'FLOWERS'
   ];
   const STEP_MS = 650;       // time per word (move + hold)
   const MOVE_MS = 300;       // must match .is-moving transition in CSS
@@ -22,7 +23,7 @@
   const COPIES = 3;          // three copies so the loop never shows a gap
 
   track.innerHTML = Array.from({ length: COPIES }, () =>
-    ITEMS.map((w, i) => `<li data-i="${i}" aria-hidden="true">${w},</li>`).join('')
+    ITEMS.map((w, i) => `<li data-i="${i}" aria-hidden="true">${w}</li>`).join('')
   ).join('');
   const lis = track.children;
 
@@ -74,7 +75,7 @@
     const ctx = document.createElement('canvas').getContext('2d');
     const family = getComputedStyle(track).fontFamily;
     ctx.font = `700 100px ${family}`;
-    const longest = Math.max(...ITEMS.map(w => ctx.measureText(w + ',').width));
+    const longest = Math.max(...ITEMS.map(w => ctx.measureText(w).width));
     const design = 46.944 * innerWidth / 1440;
     const fits = (menu.clientWidth * 0.92) / longest * 100;
     const isPhone = innerWidth <= 700;

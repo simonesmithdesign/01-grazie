@@ -175,20 +175,20 @@ a { color: inherit; }
 /* ---------- 3. FOOTER (559px tall in Figma) ---------- */
 .footer {
   background: var(--blue);
-  padding: 152px 20px 119px;
+  padding: 156px 20px 142.6px;   /* board 116/102.6, plus 40px breathing room top and bottom */
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   font-weight: 600;
 }
-.logo { width: 71px; height: auto; position: relative; left: .5px; }
+.logo { width: 132.18px; height: auto; position: relative; left: .1px; }   /* enlarged per client */
 
 /* Address centred; phone ends 140px left of centre, Instagram ends 195px right of centre */
 .contact {
   position: relative;
   left: .5px;
-  margin-top: 26.3px;
+  margin-top: 46.2px;
   font-size: 12.978px;
   letter-spacing: .6489px;
 }
@@ -297,7 +297,9 @@ a { color: inherit; }
   .phone, .insta { position: static; }
   .coords { grid-column: 1 / -1; grid-row: 1; margin: 0; white-space: normal; }
   .logo, .coords, .curious, .signup, .signoff { left: 0; }
-  .footer { padding: 96px 20px 88px; }
+  .footer { padding: 120px 20px 112px; }
+  .logo { width: 110px; }
+  .contact { margin-top: 36px; }
   .phone { justify-self: center; margin: 0; }
   .insta { justify-self: center; margin: 0; }
   .curious { margin-top: 36px; }
